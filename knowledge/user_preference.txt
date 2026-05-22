@@ -1,0 +1,5 @@
+User is a credit officer at a venture debt firm.
+User evaluates 50+ startups per month for credit approval.
+User focuses on SaaS, Fintech, and AI/ML startups.
+User prefers conservative risk assessments with clear justification.
+User requires credit scores on a 0-100 scale with detailed breakdowns.

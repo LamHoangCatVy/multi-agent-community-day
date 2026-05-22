@@ -1,0 +1,27 @@
+[project]
+name = "startup_credit_scoring"
+version = "0.1.0"
+description = "startup_credit_scoring using crewAI"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "boto3>=1.43.9",
+    "botocore[crt]>=1.43.9",
+    "crewai[tools]==1.14.4",
+    "streamlit>=1.57.0",
+]
+
+[project.scripts]
+startup_credit_scoring = "startup_credit_scoring.main:run"
+run_crew = "startup_credit_scoring.main:run"
+train = "startup_credit_scoring.main:train"
+replay = "startup_credit_scoring.main:replay"
+test = "startup_credit_scoring.main:test"
+run_with_trigger = "startup_credit_scoring.main:run_with_trigger"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.crewai]
+type = "crew"

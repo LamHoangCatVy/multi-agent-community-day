@@ -1,0 +1,171 @@
+financial_analysis_task:
+  description: >
+    Conduct a deep financial analysis of {startup_name}. Research and evaluate:
+
+    1. **Cash Flow Dynamics**: Revenue streams, cash conversion cycle, working capital management
+    2. **Burn Rate & Runway**: Monthly burn, current cash reserves, estimated runway (months)
+    3. **Unit Economics**: CAC, LTV, LTV/CAC ratio, gross margins, payback period
+    4. **Revenue Model**: Recurring vs one-time, pricing strategy, revenue growth rate (YoY)
+    5. **Funding History**: Total raised, last round (stage/valuation), investor quality, cap table health
+    6. **Financial Ratios**: Quick ratio, debt-to-equity, Rule of 40 (if SaaS)
+
+    Use web search to find the latest funding rounds, revenue estimates, and financial news.
+  expected_output: >
+    A structured Financial Health Assessment with:
+    - **Financial Summary Table** (Revenue, Burn, Runway, Funding, Key Ratios)
+    - **Cash Flow Analysis** (strengths, concerns)
+    - **Unit Economics Scorecard** (CAC, LTV, margins — scored as Strong/Moderate/Weak)
+    - **Funding & Dilution Assessment**
+    - **Financial Risk Flags** (red, amber, green)
+    - **Overall Financial Health Verdict** (Excellent / Good / Fair / Poor)
+    Format in Markdown with clear section headers. Include specific numbers where possible.
+  agent: financial_analyst
+
+market_analysis_task:
+  description: >
+    Conduct a thorough market analysis of {startup_name}'s industry and competitive landscape:
+
+    1. **TAM/SAM/SOM**: Estimate Total Addressable Market, Serviceable Addressable Market, and Serviceable Obtainable Market
+    2. **Competitive Landscape**: Direct competitors, indirect competitors, competitive moat, differentiation
+    3. **Market Timing**: Is the market growing, mature, or declining? Are there secular tailwinds?
+    4. **Industry Trends**: Key trends affecting the sector (AI, regulation, consolidation, etc.)
+    5. **Customer Concentration**: Dependency on key customers, churn risk, NRR (Net Revenue Retention)
+
+    Use web search extensively to gather market data, competitor information, and industry reports.
+  expected_output: >
+    A Market Position Assessment with:
+    - **Market Overview** (TAM/SAM/SOM estimates in USD)
+    - **Competitive Matrix** (top 5 competitors with strengths/weaknesses)
+    - **Market Growth Trajectory** (CAGR estimate, trend direction)
+    - **Competitive Moat Analysis** (network effects, switching costs, IP, scale, brand)
+    - **Market Risk Flags** (red, amber, green)
+    - **Overall Market Position Verdict** (Dominant / Strong / Moderate / Weak)
+    Format in Markdown with clear section headers.
+  agent: market_analyst
+
+team_evaluation_task:
+  description: >
+    Evaluate {startup_name}'s founding team and organizational capability:
+
+    1. **Founder Background**: Education, prior startups, exits, domain expertise, industry reputation
+    2. **Track Record**: Previous successes/failures, lessons learned, pattern recognition
+    3. **Team Composition**: C-suite completeness, key hires, advisor network, board quality
+    4. **Execution Capability**: Speed of iteration, product velocity, hiring pace, culture signals
+    5. **Red Flags**: Founder disputes, high turnover, ethical concerns, legal issues
+
+    Search for founder interviews, LinkedIn profiles, Crunchbase data, and news articles.
+  expected_output: >
+    A Team Strength Evaluation with:
+    - **Founder Profile Summary** (background, track record, reputation)
+    - **Leadership Team Scorecard** (scored 1-5 for each key role: CEO, CTO, CFO, etc.)
+    - **Advisor & Board Quality Assessment**
+    - **Organizational Risk Flags** (red, amber, green)
+    - **Overall Team Strength Verdict** (Exceptional / Strong / Adequate / Weak)
+    Format in Markdown with clear section headers.
+  agent: team_evaluator
+
+risk_assessment_task:
+  description: >
+    Synthesize the financial, market, and team analyses to produce a comprehensive risk assessment for {startup_name}.
+
+    Your analysis must cover:
+    1. **Risk Category Scoring**: Score each category on a 1-25 scale:
+       - Financial Risk (1-25)
+       - Market Risk (1-25)
+       - Team & Execution Risk (1-25)
+       - External/Regulatory Risk (1-25)
+    2. **Overall Credit Score (1-100)**: Sum of the four category scores
+    3. **Risk Rating (A-F)**: Map the credit score to a risk rating:
+       - A: 85-100 (Investment Grade — Very Low Risk)
+       - B: 70-84 (Strong — Low Risk)
+       - C: 55-69 (Adequate — Moderate Risk)
+       - D: 40-54 (Speculative — High Risk)
+       - E: 25-39 (Distressed — Very High Risk)
+       - F: 1-24 (Default Imminent — Extreme Risk)
+    4. **Key Risk Factors**: Top 3 risks with severity and probability assessment
+    5. **Risk Mitigation**: Recommended mitigation strategies for each key risk
+    6. **Downside Scenario Analysis**: Worst-case scenario and estimated loss given default
+
+    IMPORTANT: Document your FULL reasoning for each score. This becomes the audit trail. Explain WHY each number was assigned with specific evidence from the upstream analyses.
+  expected_output: >
+    A comprehensive Risk Assessment Report with the following structure, formatted in Markdown:
+
+    # Risk Assessment: {startup_name}
+
+    ## Credit Score & Rating
+    | Category | Score (max 25) | Rationale |
+    |----------|---------------|-----------|
+    | Financial Risk | X/25 | [detailed reason] |
+    | Market Risk | X/25 | [detailed reason] |
+    | Team & Execution Risk | X/25 | [detailed reason] |
+    | External/Regulatory Risk | X/25 | [detailed reason] |
+    | **TOTAL CREDIT SCORE** | **XX/100** | |
+
+    ## Risk Rating: [A/B/C/D/E/F]
+
+    ## Key Risk Factors
+    1. [Risk 1] — Severity: [High/Med/Low], Probability: [High/Med/Low]
+    2. [Risk 2] — Severity: [High/Med/Low], Probability: [High/Med/Low]
+    3. [Risk 3] — Severity: [High/Med/Low], Probability: [High/Med/Low]
+
+    ## Risk Mitigation Strategies
+    [Detailed mitigation plan for each key risk]
+
+    ## Downside Scenario
+    [Worst-case analysis and estimated loss given default]
+
+    ## AUDIT TRAIL — Full Scoring Rationale
+    [Complete step-by-step reasoning for every score assigned, referencing specific evidence from the upstream financial, market, and team analyses]
+  agent: risk_assessor
+  context: [financial_analysis_task, market_analysis_task, team_evaluation_task]
+
+compliance_scoring_task:
+  description: >
+    This is the FINAL step. Review the risk assessment for {startup_name} and perform:
+
+    1. **Regulatory Compliance Check**: Evaluate regulatory exposure (SEC, GDPR, CCPA, industry-specific regulations like HIPAA, PCI-DSS, etc.)
+    2. **Legal Risk Assessment**: Pending litigation, IP disputes, contract risks, employment law issues
+    3. **AML/KYC Compliance**: Anti-money laundering and Know Your Customer compliance posture
+    4. **Jurisdictional Risk**: Operating in high-risk jurisdictions, sanctions exposure
+    5. **Confidence Assessment**: Based on data quality, completeness of analysis, and assumption reliability, assign a Confidence Level:
+       - **High**: Strong evidence, complete data, low uncertainty
+       - **Medium**: Adequate evidence, some data gaps, moderate uncertainty
+       - **Low**: Limited evidence, significant data gaps, high uncertainty
+
+    6. **Final Decision**: Approve / Deny / Conditional Approval with recommended terms:
+       - Suggested credit limit range
+       - Interest rate range
+       - Repayment period
+       - Covenants and conditions
+
+    IMPORTANT: Document your FULL reasoning for the confidence level and final decision. This completes the audit trail.
+  expected_output: >
+    A Final Credit Decision Report with the following structure, formatted in Markdown:
+
+    # Credit Decision: {startup_name}
+
+    ## Compliance Assessment
+    - Regulatory Exposure: [Low/Moderate/High] — [details]
+    - Legal Risk: [Low/Moderate/High] — [details]
+    - AML/KYC Status: [Clear/Review Required/Flagged]
+    - Jurisdictional Risk: [Low/Moderate/High] — [details]
+
+    ## Confidence Level: [High / Medium / Low]
+    **Rationale**: [detailed reasoning about data quality, evidence strength, uncertainty factors]
+
+    ## Final Decision: [APPROVE / DENY / CONDITIONAL APPROVAL]
+
+    ## Recommended Terms (if approved)
+    | Parameter | Recommendation |
+    |-----------|---------------|
+    | Credit Limit | $X - $Y |
+    | Interest Rate | X% - Y% |
+    | Repayment Period | X months |
+    | Covenants | [list] |
+
+    ## COMPLETE AUDIT TRAIL
+    [Full chain of reasoning from initial financial analysis through market, team, risk, and compliance assessments. Include agent-by-agent decision rationale, evidence cited, and scoring justification. This should be comprehensive enough for a regulatory review.]
+  agent: compliance_officer
+  output_file: report.md
+  output_format: markdown
+  context: [risk_assessment_task]
